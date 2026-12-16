@@ -15,9 +15,9 @@
       "state": "preparing",
       "target_digest": "f7820a6d7e63ac4c9c8ea8012d5ee8dc9956b3b19a3436711bbb493f83d44dd3",
       "source": {
-        "revision": "9ebbc0de0ff78831f68ece3ab3d5b089d19a4302",
+        "revision": "71b87ada390f04348bc3eceb09a26fe6c022b243",
         "path": "README.md",
-        "sha256": "3cd72f9cd466590c9682f6d25e760b2f712cb39fd66892a847bb2bf2782860f1",
+        "sha256": "931e0f3ebb3c6ecc1152b5e65ba5e8fbba4a32b3d940dbbc3a9c9e3196035737",
         "authors": [
           "Gian-Carlo Rota"
         ],
