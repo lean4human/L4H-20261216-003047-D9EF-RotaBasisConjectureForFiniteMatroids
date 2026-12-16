@@ -9,5 +9,33 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261216-003047-D9EF-RotaBasisConjectureForFiniteMatroids",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "f7820a6d7e63ac4c9c8ea8012d5ee8dc9956b3b19a3436711bbb493f83d44dd3",
+      "source": {
+        "revision": "9ebbc0de0ff78831f68ece3ab3d5b089d19a4302",
+        "path": "README.md",
+        "sha256": "3cd72f9cd466590c9682f6d25e760b2f712cb39fd66892a847bb2bf2782860f1",
+        "authors": [
+          "Gian-Carlo Rota"
+        ],
+        "locator": "Section 1, item III on printed page 225 and the paragraph immediately after Conjecture 4 (Rota, 1989) on printed page 226, PDF pages 1–2.",
+        "prior_credit": "Gian-Carlo Rota proposed the matroid analogue in 1989, as recorded by Rosa Huang and Rota in 1994. Chan and Cheung addressed low ranks, Geelen and Humphries proved the paving case, and Wild proved the strongly base-orderable case. Bucić, Kwan, Pokrovskiy and Sudakov obtained an asymptotic half-packing bound, McGuinness bounded the deficit when the ground set size is close to rank, and Montgomery and Sauermann obtained asymptotically tight packing and covering bounds."
+      },
+      "reading": {
+        "en": {
+          "statement": "Let $M$ be a matroid of rank $n$ on a finite ground set, and let $B_1,\\ldots,B_n$ be pairwise disjoint bases of $M$. Do there always exist pairwise disjoint bases $C_1,\\ldots,C_n$ of $M$ such that $|C_i\\cap B_j|=1$ for every $1\\le i,j\\le n$?",
+          "title": "Rota’s basis conjecture for finite matroids",
+          "value": "The conjecture asks whether any square array of matroid bases can be turned into column bases by permuting each row. This formulation fixes the full decomposition for arbitrary finite matroids."
+        },
+        "zh": {
+          "statement": "设 $M$ 是底集有限、秩为 $n$ 的拟阵，且 $B_1,\\ldots,B_n$ 是 $M$ 的两两不交的基。是否总存在 $M$ 的两两不交的基 $C_1,\\ldots,C_n$，使得对所有 $1\\le i,j\\le n$ 都有 $|C_i\\cap B_j|=1$？",
+          "title": "有限拟阵的 Rota 基猜想",
+          "value": "这个猜想追问以拟阵基为行的任意方阵能否经逐行重排，使每一列仍是拟阵的基。目标刻画任意有限拟阵中对所有输入条目的完整划分。"
+        }
+      }
+    }
+  }
 }
