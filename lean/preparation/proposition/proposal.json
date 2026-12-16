@@ -1,0 +1,153 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $M$ be a matroid of rank $n$ on a finite ground set",
+      "id": "en-domain",
+      "lean_fragment": "∀ (α : Type u) (M : Matroid α) (n : ℕ),\n    M.E.Finite →\n    M.eRank = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B_1,\\ldots,B_n$ be pairwise disjoint bases of $M$",
+      "id": "en-input-bases",
+      "lean_fragment": "∀ B : Fin n → Set α,\n      (∀ j, M.IsBase (B j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B_1,\\ldots,B_n$ be pairwise disjoint bases",
+      "id": "en-input-disjoint",
+      "lean_fragment": "Pairwise (fun j k => Disjoint (B j) (B k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do there always exist pairwise disjoint bases $C_1,\\ldots,C_n$ of $M$",
+      "id": "en-output-bases",
+      "lean_fragment": "∃ C : Fin n → Set α,\n        (∀ i, M.IsBase (C i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "pairwise disjoint bases $C_1,\\ldots,C_n$",
+      "id": "en-output-disjoint",
+      "lean_fragment": "Pairwise (fun i k => Disjoint (C i) (C k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$|C_i\\cap B_j|=1$ for every $1\\le i,j\\le n$",
+      "id": "en-intersection",
+      "lean_fragment": "∀ i j, (C i ∩ B j).ncard = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each output basis has $n$ elements, so the intersection condition forces the output bases to partition $B_1\\cup\\cdots\\cup B_n$.",
+      "id": "en-partition",
+      "lean_fragment": "∀ (α : Type u) (M : Matroid α) (n : ℕ),\n    M.E.Finite →\n    M.eRank = n →\n    ∀ B : Fin n → Set α,\n      (∀ j, M.IsBase (B j)) →\n      Pairwise (fun j k => Disjoint (B j) (B k)) →\n      ∃ C : Fin n → Set α,\n        (∀ i, M.IsBase (C i)) ∧\n        Pairwise (fun i k => Disjoint (C i) (C k)) ∧\n        ∀ i j, (C i ∩ B j).ncard = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $M$ 是底集有限、秩为 $n$ 的拟阵",
+      "id": "zh-domain",
+      "lean_fragment": "∀ (α : Type u) (M : Matroid α) (n : ℕ),\n    M.E.Finite →\n    M.eRank = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "设 $M$ 是底集有限、秩为 $n$ 的拟阵，且 $B_1,\\ldots,B_n$ 是 $M$ 的两两不交的基。",
+      "id": "zh-input-bases",
+      "lean_fragment": "∀ B : Fin n → Set α,\n      (∀ j, M.IsBase (B j)) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$B_1,\\ldots,B_n$ 是 $M$ 的两两不交的基",
+      "id": "zh-input-disjoint",
+      "lean_fragment": "Pairwise (fun j k => Disjoint (B j) (B k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "是否总存在 $M$ 的两两不交的基 $C_1,\\ldots,C_n$",
+      "id": "zh-output-bases",
+      "lean_fragment": "∃ C : Fin n → Set α,\n        (∀ i, M.IsBase (C i)) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "两两不交的基 $C_1,\\ldots,C_n$",
+      "id": "zh-output-disjoint",
+      "lean_fragment": "Pairwise (fun i k => Disjoint (C i) (C k))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "对所有 $1\\le i,j\\le n$ 都有 $|C_i\\cap B_j|=1$",
+      "id": "zh-intersection",
+      "lean_fragment": "∀ i j, (C i ∩ B j).ncard = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "每个输出基有 $n$ 个元素，因此相交条件使输出基恰好划分 $B_1\\cup\\cdots\\cup B_n$。",
+      "id": "zh-partition",
+      "lean_fragment": "∀ (α : Type u) (M : Matroid α) (n : ℕ),\n    M.E.Finite →\n    M.eRank = n →\n    ∀ B : Fin n → Set α,\n      (∀ j, M.IsBase (B j)) →\n      Pairwise (fun j k => Disjoint (B j) (B k)) →\n      ∃ C : Fin n → Set α,\n        (∀ i, M.IsBase (C i)) ∧\n        Pairwise (fun i k => Disjoint (C i) (C k)) ∧\n        ∀ i j, (C i ∩ B j).ncard = 1",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-71b87ada390f04348bc3eceb09a26fe6c022b243",
+  "reading": {
+    "en": {
+      "contribution": "The formal target states the full finite-matroid conjecture. The required disjoint transversal bases partition all input entries and can leave other ground elements unused. Kühn’s December 2026 preprint records the general conjecture as open and proves a result for random spanning trees.",
+      "credit": "Gian-Carlo Rota proposed the matroid generalization in 1989. Rosa Huang and Rota recorded it in 1994. Wendy Chan proved the rank-three case, and later papers report Cheung’s computation through rank four. Jim Geelen and Peter J. Humphries proved the paving case, and Wild proved the strongly base-orderable case. Bucić, Kwan, Pokrovskiy and Sudakov proved an asymptotic packing bound of about half the desired bases. McGuinness bounded the packing deficit for ground sets close in size to their rank. Montgomery and Sauermann proved asymptotically tight packing and covering bounds.",
+      "motivation": "Arrange a square array of input bases by permuting each row so that the entries in every column form a basis as well. Keeping row occurrences distinct lets the same question apply to overlapping input bases and to matroids without a linear representation.",
+      "statement": "Let $M$ be a matroid of rank $n$ on a finite ground set, and let $B_1,\\ldots,B_n$ be pairwise disjoint bases of $M$. Do there always exist pairwise disjoint bases $C_1,\\ldots,C_n$ of $M$ such that $|C_i\\cap B_j|=1$ for every $1\\le i,j\\le n$?",
+      "title": "Rota’s basis conjecture for finite matroids"
+    },
+    "zh": {
+      "contribution": "形式目标要求任意有限拟阵的各个输入条目恰好分到一列，每列都是横贯基。底集中未输入的元素可以留在划分之外。Kühn 的 2026 年 12 月预印本仍将一般猜想列为开放，并证明了随机生成树情形的结果。",
+      "credit": "Gian-Carlo Rota 于 1989 年提出拟阵推广，Rosa Huang 与 Rota 于 1994 年记载。Wendy Chan 证明秩三情形，后续文献报告 Cheung 的计算覆盖到秩四。Jim Geelen 和 Peter J. Humphries 证明铺砌拟阵情形，Wild 证明强基可序拟阵情形。Bucić、Kwan、Pokrovskiy 和 Sudakov 给出约半数的渐近打包下界。McGuinness 控制底集大小接近秩时的打包缺额。Montgomery 与 Sauermann 得到渐近紧的打包和覆盖界。",
+      "motivation": "把给定的拟阵基排成方阵，每行可以独立重排，要求每列仍是一组基。给每次出现的元素保留行标签，就能用同一个问题处理相互重叠的输入基和不可表拟阵。",
+      "statement": "设 $M$ 是底集有限、秩为 $n$ 的拟阵，且 $B_1,\\ldots,B_n$ 是 $M$ 的两两不交的基。是否总存在 $M$ 的两两不交的基 $C_1,\\ldots,C_n$，使得对所有 $1\\le i,j\\le n$ 都有 $|C_i\\cap B_j|=1$？",
+      "title": "有限拟阵的 Rota 基猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261216-003047-D9EF-RotaBasisConjectureForFiniteMatroids",
+  "review_scope": {
+    "boundary_cases": "秩零时取唯一空输出族，基性、异索引不交和单点交要求均无待检索引，输入并集与输出并集都是空集。秩一时取唯一输入基作输出，它是单点基。McGuinness 的最大打包数等于秩的计数用在正秩，空族直接处理。",
+    "correspondence": {
+      "conclusion": "存在 n 个两两不交的原拟阵基，每个与每个输入基交恰有一个元素。固定列计数可排除并集以外的元素，固定行计数可排除遗漏。",
+      "correspondence": "纸面行列的一起始编号对应从零开始的有限索引。IsBase 表达基性，Pairwise 与 Disjoint 给出异索引处不交，交集的 ncard 等于一表达单点交。",
+      "definitions": "拟阵基为极大独立集，其有限基数为秩。横贯基逐行取一个条目，彩虹基在颜色数等于秩时有相同含义。带标签版本区分跨行的重复元素，副本拟阵用单射投影和原拟阵独立性共同定义独立集。",
+      "hypotheses": "在有限底集的秩 n 拟阵内任取 n 个两两不交的基。输入基可只覆盖一部分底集，且一般表述可先将带标签条目变为两两不交的平行副本。",
+      "reviewer": "site-review-VE7VFI-WOV2aAraGP99Np331TFph3IvBQae9qL4VjGQ",
+      "scope": "从任意输入基序列到不交输入可复制平行元素并投影回去。反向对已不交的输入赋唯一行标签即可。一般版本涵盖不可表有限拟阵，经有限限制与平行副本化蕴含只讨论无限域向量空间的 D93D。",
+      "source_statement": "HR94 印刷第 225 页导言 III 项归功于第二作者 Gian-Carlo Rota，第 226 页猜想 4 后首段记载同时提出的拟阵推广。Bucić 等第 1 至 3 页、McGuinness 猜想 1.1、Montgomery–Sauermann 猜想 1.1 给出完整的现代陈述。"
+    },
+    "dependencies": "Target.lean 只导入 Mathlib。Matroid、M.E、M.IsBase、M.eRank、Fin、Set、Pairwise、Disjoint 与 Set.ncard 足以表达冻结命题。静态核对使用固定 Mathlib 定义与基的扩展基数等于秩的引理。",
+    "domains": "M.E 是有限底集。α 可以无限。自然数 n 允许零，有限输入和输出都以 Fin n 索引。广义有限秩版本在正秩可限制到输入并集，里面含有满秩基。",
+    "nonvacuity": "对每个正秩，取底集有秩的平方个元素的均匀拟阵，用等大的不交块作输入各行。同一块内依次列举条目，逐位置取列即得一个见证。秩二还可增添一个未输入的第五个底集元素。",
+    "preparer": "site-publication-71b87ada390f04348bc3eceb09a26fe6c022b243",
+    "reviewer": "site-review-VE7VFI-WOV2aAraGP99Np331TFph3IvBQae9qL4VjGQ",
+    "source_sha256": "931e0f3ebb3c6ecc1152b5e65ba5e8fbba4a32b3d940dbbc3a9c9e3196035737",
+    "target_digest": "f7820a6d7e63ac4c9c8ea8012d5ee8dc9956b3b19a3436711bbb493f83d44dd3"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Gian-Carlo Rota"
+    ],
+    "locator": "Section 1, item III on printed page 225 and the paragraph immediately after Conjecture 4 (Rota, 1989) on printed page 226, PDF pages 1–2.",
+    "path": "README.md",
+    "prior_credit": "Gian-Carlo Rota proposed the matroid analogue in 1989, as recorded by Rosa Huang and Rota in 1994. Chan and Cheung addressed low ranks, Geelen and Humphries proved the paving case, and Wild proved the strongly base-orderable case. Bucić, Kwan, Pokrovskiy and Sudakov obtained an asymptotic half-packing bound, McGuinness bounded the deficit when the ground set size is close to rank, and Montgomery and Sauermann obtained asymptotically tight packing and covering bounds.",
+    "revision": "71b87ada390f04348bc3eceb09a26fe6c022b243",
+    "sha256": "931e0f3ebb3c6ecc1152b5e65ba5e8fbba4a32b3d940dbbc3a9c9e3196035737"
+  },
+  "source_digest": "931e0f3ebb3c6ecc1152b5e65ba5e8fbba4a32b3d940dbbc3a9c9e3196035737",
+  "sources": {
+    "README.md": {
+      "sha256": "931e0f3ebb3c6ecc1152b5e65ba5e8fbba4a32b3d940dbbc3a9c9e3196035737"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nuniverse u\n\ndef wishpool_target_prop : Prop :=\n  ∀ (α : Type u) (M : Matroid α) (n : ℕ),\n    M.E.Finite →\n    M.eRank = n →\n    ∀ B : Fin n → Set α,\n      (∀ j, M.IsBase (B j)) →\n      Pairwise (fun j k => Disjoint (B j) (B k)) →\n      ∃ C : Fin n → Set α,\n        (∀ i, M.IsBase (C i)) ∧\n        Pairwise (fun i k => Disjoint (C i) (C k)) ∧\n        ∀ i j, (C i ∩ B j).ncard = 1\n",
+    "state": "preparing",
+    "target_digest": "f7820a6d7e63ac4c9c8ea8012d5ee8dc9956b3b19a3436711bbb493f83d44dd3"
+  },
+  "target_id": "proposition"
+}

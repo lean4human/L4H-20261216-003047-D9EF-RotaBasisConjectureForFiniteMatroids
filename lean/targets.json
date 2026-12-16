@@ -12,18 +12,6 @@
   "targets": {
     "proposition": {
       "kind": "open-question",
-      "state": "preparing",
-      "target_digest": "f7820a6d7e63ac4c9c8ea8012d5ee8dc9956b3b19a3436711bbb493f83d44dd3",
-      "source": {
-        "revision": "71b87ada390f04348bc3eceb09a26fe6c022b243",
-        "path": "README.md",
-        "sha256": "931e0f3ebb3c6ecc1152b5e65ba5e8fbba4a32b3d940dbbc3a9c9e3196035737",
-        "authors": [
-          "Gian-Carlo Rota"
-        ],
-        "locator": "Section 1, item III on printed page 225 and the paragraph immediately after Conjecture 4 (Rota, 1989) on printed page 226, PDF pages 1–2.",
-        "prior_credit": "Gian-Carlo Rota proposed the matroid analogue in 1989, as recorded by Rosa Huang and Rota in 1994. Chan and Cheung addressed low ranks, Geelen and Humphries proved the paving case, and Wild proved the strongly base-orderable case. Bucić, Kwan, Pokrovskiy and Sudakov obtained an asymptotic half-packing bound, McGuinness bounded the deficit when the ground set size is close to rank, and Montgomery and Sauermann obtained asymptotically tight packing and covering bounds."
-      },
       "reading": {
         "en": {
           "statement": "Let $M$ be a matroid of rank $n$ on a finite ground set, and let $B_1,\\ldots,B_n$ be pairwise disjoint bases of $M$. Do there always exist pairwise disjoint bases $C_1,\\ldots,C_n$ of $M$ such that $|C_i\\cap B_j|=1$ for every $1\\le i,j\\le n$?",
@@ -35,7 +23,43 @@
           "title": "有限拟阵的 Rota 基猜想",
           "value": "这个猜想追问以拟阵基为行的任意方阵能否经逐行重排，使每一列仍是拟阵的基。目标刻画任意有限拟阵中对所有输入条目的完整划分。"
         }
-      }
+      },
+      "review": {
+        "boundary_cases": "秩零时取唯一空输出族，基性、异索引不交和单点交要求均无待检索引，输入并集与输出并集都是空集。秩一时取唯一输入基作输出，它是单点基。McGuinness 的最大打包数等于秩的计数用在正秩，空族直接处理。",
+        "correspondence": {
+          "conclusion": "存在 n 个两两不交的原拟阵基，每个与每个输入基交恰有一个元素。固定列计数可排除并集以外的元素，固定行计数可排除遗漏。",
+          "correspondence": "纸面行列的一起始编号对应从零开始的有限索引。IsBase 表达基性，Pairwise 与 Disjoint 给出异索引处不交，交集的 ncard 等于一表达单点交。",
+          "definitions": "拟阵基为极大独立集，其有限基数为秩。横贯基逐行取一个条目，彩虹基在颜色数等于秩时有相同含义。带标签版本区分跨行的重复元素，副本拟阵用单射投影和原拟阵独立性共同定义独立集。",
+          "hypotheses": "在有限底集的秩 n 拟阵内任取 n 个两两不交的基。输入基可只覆盖一部分底集，且一般表述可先将带标签条目变为两两不交的平行副本。",
+          "reviewer": "site-review-VE7VFI-WOV2aAraGP99Np331TFph3IvBQae9qL4VjGQ",
+          "scope": "从任意输入基序列到不交输入可复制平行元素并投影回去。反向对已不交的输入赋唯一行标签即可。一般版本涵盖不可表有限拟阵，经有限限制与平行副本化蕴含只讨论无限域向量空间的 D93D。",
+          "source_statement": "HR94 印刷第 225 页导言 III 项归功于第二作者 Gian-Carlo Rota，第 226 页猜想 4 后首段记载同时提出的拟阵推广。Bucić 等第 1 至 3 页、McGuinness 猜想 1.1、Montgomery–Sauermann 猜想 1.1 给出完整的现代陈述。"
+        },
+        "dependencies": "Target.lean 只导入 Mathlib。Matroid、M.E、M.IsBase、M.eRank、Fin、Set、Pairwise、Disjoint 与 Set.ncard 足以表达冻结命题。静态核对使用固定 Mathlib 定义与基的扩展基数等于秩的引理。",
+        "domains": "M.E 是有限底集。α 可以无限。自然数 n 允许零，有限输入和输出都以 Fin n 索引。广义有限秩版本在正秩可限制到输入并集，里面含有满秩基。",
+        "evidence": {
+          "audit_sha256": "2a30bc961a45e6c1d8b5c0d8aa4a4059c5db00f0aa62cadc4d96316b8c0f33d4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "90c6a181db6d3df5ec548032137df3fd608c60c21897e85b51fa0b280c3a28c8"
+        },
+        "nonvacuity": "对每个正秩，取底集有秩的平方个元素的均匀拟阵，用等大的不交块作输入各行。同一块内依次列举条目，逐位置取列即得一个见证。秩二还可增添一个未输入的第五个底集元素。",
+        "preparer": "site-publication-71b87ada390f04348bc3eceb09a26fe6c022b243",
+        "reviewer": "site-review-VE7VFI-WOV2aAraGP99Np331TFph3IvBQae9qL4VjGQ",
+        "source_sha256": "931e0f3ebb3c6ecc1152b5e65ba5e8fbba4a32b3d940dbbc3a9c9e3196035737",
+        "target_digest": "f7820a6d7e63ac4c9c8ea8012d5ee8dc9956b3b19a3436711bbb493f83d44dd3"
+      },
+      "source": {
+        "authors": [
+          "Gian-Carlo Rota"
+        ],
+        "locator": "Section 1, item III on printed page 225 and the paragraph immediately after Conjecture 4 (Rota, 1989) on printed page 226, PDF pages 1–2.",
+        "path": "README.md",
+        "prior_credit": "Gian-Carlo Rota proposed the matroid analogue in 1989, as recorded by Rosa Huang and Rota in 1994. Chan and Cheung addressed low ranks, Geelen and Humphries proved the paving case, and Wild proved the strongly base-orderable case. Bucić, Kwan, Pokrovskiy and Sudakov obtained an asymptotic half-packing bound, McGuinness bounded the deficit when the ground set size is close to rank, and Montgomery and Sauermann obtained asymptotically tight packing and covering bounds.",
+        "revision": "71b87ada390f04348bc3eceb09a26fe6c022b243",
+        "sha256": "931e0f3ebb3c6ecc1152b5e65ba5e8fbba4a32b3d940dbbc3a9c9e3196035737"
+      },
+      "state": "ready",
+      "target_digest": "f7820a6d7e63ac4c9c8ea8012d5ee8dc9956b3b19a3436711bbb493f83d44dd3"
     }
   }
 }
